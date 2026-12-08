@@ -4,81 +4,260 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="SVIP个人网站，技术记录与网站服务测试。">
-<title>lsvip - 个人网站</title>
+<title>lsvip - 个人网站与折腾记录</title>
 <style>
+:root {
+  --bg-color: #f4f6fa;
+  --text-color: #263247;
+  --card-bg: #ffffff;
+  --header-bg: #18283f;
+  --header-text: #ffffff;
+  --accent-color: #2474ce;
+  --border-color: #e2e8f0;
+}
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --text-color: #e2e8f0;
+  --card-bg: #1e293b;
+  --header-bg: #0b1120;
+  --header-text: #ffffff;
+  --accent-color: #60a5fa;
+  --border-color: #334155;
+}
+
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:Arial,"Microsoft YaHei",sans-serif;
-  background:#f4f6fa;
-  color:#263247;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;
+  background:var(--bg-color);
+  color:var(--text-color);
+  line-height:1.7;
+  transition: background-color 0.3s, color 0.3s;
 }
 header{
-  background:#18283f;
-  color:white;
-  padding:65px 20px;
+  background:var(--header-bg);
+  color:var(--header-text);
+  padding:60px 20px;
   text-align:center;
+  position:relative;
 }
-header h1{font-size:36px;margin:0 0 12px}
-header p{color:#c6d1df}
-main{
-  max-width:850px;
-  margin:35px auto;
-  padding:0 18px;
+header h1{font-size:32px;margin:0 0 10px}
+header p{color:#c6d1df; margin: 5px 0;}
+.theme-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
 }
+.theme-btn:hover { background: rgba(255,255,255,0.2); }
+
+.container {
+  max-width: 900px;
+  margin: -30px auto 40px;
+  padding: 0 20px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .container { flex-direction: column; margin-top: 20px; }
+  .sidebar { width: 100% !important; position: static !important; }
+}
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+}
+.sidebar-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+.sidebar h3 { margin-top: 0; font-size: 16px; border-bottom: 2px solid var(--accent-color); display: inline-block; padding-bottom: 5px;}
+.sidebar ul { list-style: none; padding: 0; margin: 15px 0 0; }
+.sidebar li { margin-bottom: 10px; }
+.sidebar a { color: var(--text-color); text-decoration: none; transition: 0.2s; }
+.sidebar a:hover { color: var(--accent-color); }
+
+main { flex-grow: 1; min-width: 0; }
 .card{
-  background:white;
-  padding:25px;
+  background:var(--card-bg);
+  padding:30px;
   border-radius:14px;
-  margin-bottom:18px;
-  box-shadow:0 3px 15px #00000008;
+  margin-bottom:20px;
+  box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);
 }
-.card h2{font-size:20px}
+.card h2{font-size:22px; margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;}
 .status{color:#168653;font-weight:bold}
+[data-theme="dark"] .status { color: #4ade80; }
+
+/* 文章样式 */
+.article-meta { font-size: 14px; color: #8993a3; margin-bottom: 20px; }
+.article-content h3 { color: var(--accent-color); margin-top: 30px; }
+.article-content p { margin-bottom: 15px; }
+.article-content ul, .article-content ol { padding-left: 20px; margin-bottom: 15px;}
+.article-content li { margin-bottom: 8px; }
+.article-content code {
+  background: var(--bg-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 14px;
+  color: #e11d48;
+}
+[data-theme="dark"] .article-content code { color: #f472b6; }
+.article-content pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 14px;
+}
+.article-content blockquote {
+  border-left: 4px solid var(--accent-color);
+  margin: 0;
+  padding-left: 15px;
+  color: #64748b;
+  background: var(--bg-color);
+  padding: 10px 15px;
+  border-radius: 0 8px 8px 0;
+}
+
 footer{
   text-align:center;
   color:#8993a3;
-  padding:30px;
+  padding:40px;
   font-size:13px;
 }
-a{color:#2474ce;text-decoration:none}
+a{color:var(--accent-color); text-decoration:none}
+a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+
 <header>
+  <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
   <h1>lvshuang Personal Website</h1>
   <p>欢迎访问我的个人网站</p>
   <p>Technology · Website · Personal Notes</p>
 </header>
 
-<main>
-  <section class="card">
-    <h2>关于本站</h2>
-    <p>这是一个个人静态网站，用于记录日常技术知识、网站搭建经验和网络服务测试。</p>
-  </section>
+<div class="container">
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h3>导航目录</h3>
+      <ul>
+        <li><a href="#about">关于本站</a></li>
+        <li><a href="#status">网站服务</a></li>
+        <li><a href="#article">📝 最新文章：0基础建站</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-card">
+      <h3>折腾状态</h3>
+      <p style="font-size: 14px; margin: 0;">最近在研究 AI 模型与 API 接口，踩了不少坑，都记录在文章里了。</p>
+    </div>
+  </aside>
 
-  <section class="card">
-    <h2>网站服务</h2>
-    <p class="status">● 网站正常运行</p>
-    <p>本站使用 GitHub Pages 提供静态网站托管。</p>
-    <p>网站通过 HTTPS 加密连接访问。</p>
-  </section>
+  <!-- 右侧主要内容 -->
+  <main>
+    <section class="card" id="about">
+      <h2>关于本站</h2>
+      <p>这是一个个人静态网站，用于记录日常技术知识、网站搭建经验和网络服务测试。</p>
+    </section>
 
-  <section class="card">
-    <h2>技术记录</h2>
-    <p>这里用于记录网站搭建、DNS 配置、HTTPS 证书及日常计算机技术知识。</p>
-  </section>
+    <section class="card" id="status">
+      <h2>网站服务</h2>
+      <p class="status">● 网站正常运行</p>
+      <p>本站使用 GitHub Pages 提供静态网站托管。</p>
+      <p>网站通过 HTTPS 加密连接访问。</p>
+    </section>
 
-  <section class="card">
-    <h2>联系方式</h2>
-    <p>欢迎访问和交流。</p>
-  </section>
-</main>
+    <!-- 文章内容区 -->
+    <section class="card" id="article">
+      <div class="article-content">
+        <h2>小白 0 基础搭建个人网站全过程</h2>
+        <div class="article-meta">
+          📅 发布于 2026-12-08 &nbsp;|&nbsp; 🏷️ 标签：建站, GitHub Pages, 新手教程
+        </div>
+        
+        <p>作为一个没有任何编程基础的纯小白，想要拥有一个属于自己的个人网站，听起来像是一件不可能的事情。但其实，借助 GitHub Pages，**全程不花一分钱，也不需要懂复杂的服务器配置**，就能搭建出一个干净、清爽的个人主页。</p>
+        <p>下面就是我亲身摸索出来的全过程，希望能帮到同样想建站的你。</p>
+
+        <h3>一、前期准备</h3>
+        <ul>
+          <li><strong>一个 GitHub 账号：</strong>去 <a href="https://github.com/" target="_blank">GitHub 官网</a>注册，记住你的用户名和密码。</li>
+          <li><strong>一个装好代码的 HTML 文件：</strong>这就是你网页的“脸面”。如果你不会写，可以直接用我网页里的这套代码，或者找 AI 帮忙写。</li>
+        </ul>
+
+        <h3>二、开始建站</h3>
+        <ol>
+          <li><strong>新建仓库：</strong>登录 GitHub，点击右上角的 “+” 号，选择 <code>New repository</code>。</li>
+          <li><strong>命名仓库：</strong>仓库名必须严格填成 <code>你的用户名.github.io</code>（比如 <code>lvshuang.github.io</code>），这是 GitHub Pages 识别个人主页的规则。选 Public（公开），点击创建。</li>
+          <li><strong>上传文件：</strong>在刚创建好的仓库里，点击 <code>Add file</code> -> <code>Upload files</code>，把你的 <code>index.html</code> 拖拽进去，然后点击下方的 <code>Commit changes</code> 保存。</li>
+        </ol>
+
+        <h3>三、开启 Pages 服务</h3>
+        <p>文件传上去了，但此时网页还不能访问。你需要开启托管服务：</p>
+        <ul>
+          <li>在仓库页面点击顶部的 <code>Settings</code>（设置）。</li>
+          <li>在左侧菜单找到 <code>Pages</code>。</li>
+          <li>在 <code>Build and deployment</code> 下的 <code>Source</code> 选 <code>Deploy from a branch</code>。</li>
+          <li>在 <code>Branch</code> 下拉菜单选择 <code>main</code>，右边的文件夹保持 <code>/(root)</code>，点击 <code>Save</code>。</li>
+        </ul>
+        <p>等待大约 1-2 分钟，刷新页面，顶部就会出现一行绿色的提示：“Your site is live at https://...”，点击这个链接，你的网站就正式上线了！</p>
+
+        <h3>四、我踩过的坑（新手必看）</h3>
+        <blockquote>
+          <strong>注意：</strong>千万不要随便在网上买所谓的“算力点”或者第三方 API 接口去套壳做网站。我之前测试了一个第三方 AI 接口，几秒钟跑了 76 次请求，差点扣光余额，而且接口极度不稳定（F级评分）。<br><br>
+          建站就老老实实用官方免费的服务，如果只是想用 AI 聊天，直接去 DeepSeek 官方网页版就行，免费又好用，千万别花冤枉钱！
+        </blockquote>
+
+        <h3>五、后续怎么更新？</h3>
+        <p>想改网页内容，只需要在 GitHub 仓库里点击你的 <code>index.html</code>，点击右上角的铅笔图标（Edit），就能直接在网页上改代码了。改完点 <code>Commit changes</code>，刷新你的网站，内容就瞬间更新了。</p>
+        <p>整个过程是不是非常简单？赶紧动手去试试吧！</p>
+      </div>
+    </section>
+  </main>
+</div>
 
 <footer>
   © 2026 SVIP Personal Website
   <br><br>
   Powered by GitHub Pages
 </footer>
+
+<script>
+  // 暗黑模式切换功能
+  function toggleTheme() {
+    const body = document.body;
+    if (body.getAttribute('data-theme') === 'dark') {
+      body.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    } else {
+      body.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    }
+  }
+
+  // 记住用户的主题偏好
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark') {
+    document.body.setAttribute('data-theme', 'dark');
+  }
+</script>
 </body>
 </html>
