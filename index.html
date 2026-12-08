@@ -58,13 +58,14 @@ header p{color:#c6d1df; margin: 5px 0;}
 }
 .theme-btn:hover { background: rgba(255,255,255,0.2); }
 
+/* ====== 核心布局：左右对齐 ====== */
 .container {
-  max-width: 1000px;
-  margin: -30px auto 40px;
+  max-width: 1100px; /* 稍微加宽一点，让右侧不那么挤 */
+  margin: -40px auto 40px;
   padding: 0 20px;
   display: flex;
   gap: 20px;
-  align-items: flex-start;
+  align-items: flex-start; /* 顶部对齐 */
 }
 
 @media (max-width: 768px) {
@@ -73,25 +74,30 @@ header p{color:#c6d1df; margin: 5px 0;}
 }
 
 .sidebar {
-  width: 280px;
+  width: 280px; /* 左侧固定宽度 */
   flex-shrink: 0;
   position: sticky;
   top: 20px;
 }
 
-main { flex-grow: 1; min-width: 0; }
+main { 
+  flex-grow: 1; 
+  min-width: 0; /* 防止内容撑破布局 */
+}
 
-/* ====== 统一折叠面板样式 (侧边栏和主内容通用) ====== */
+/* ====== 统一折叠面板样式 (修复不齐问题) ====== */
 details {
   background: var(--card-bg);
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-  margin-bottom: 15px; /* 控制面板之间的间距 */
+  margin-top: 0; 
+  margin-bottom: 20px; /* 下方留白 */
   overflow: hidden;
   transition: all 0.3s;
 }
+
 summary {
-  padding: 20px;
+  padding: 20px; /* 统一内边距，保证左右标题对齐 */
   font-size: 18px;
   font-weight: bold;
   cursor: pointer;
@@ -101,9 +107,11 @@ summary {
   align-items: center;
   user-select: none;
   transition: background 0.2s;
+  margin: 0;
 }
 summary::-webkit-details-marker { display: none; }
 summary:hover { background: var(--bg-color); }
+
 summary::after {
   content: '▼';
   font-size: 12px;
@@ -125,7 +133,6 @@ details[open] summary {
 .details-content {
   padding: 20px;
 }
-/* 侧边栏里的内容字体稍微小一点 */
 .sidebar .details-content {
   font-size: 14px;
 }
@@ -133,7 +140,6 @@ details[open] summary {
   margin: 10px 0;
 }
 
-/* 状态绿点 */
 .status{color:#168653;font-weight:bold; font-size: 14px;}
 [data-theme="dark"] .status { color: #4ade80; }
 
@@ -182,9 +188,8 @@ a:hover{text-decoration:underline}
 </header>
 
 <div class="container">
-  <!-- 左侧栏：使用 details 折叠面板 -->
+  <!-- 左侧栏 -->
   <aside class="sidebar">
-    <!-- 折叠面板 1 -->
     <details open>
       <summary>关于本站</summary>
       <div class="details-content">
@@ -192,7 +197,6 @@ a:hover{text-decoration:underline}
       </div>
     </details>
     
-    <!-- 折叠面板 2 -->
     <details open>
       <summary>网站服务</summary>
       <div class="details-content">
@@ -202,7 +206,6 @@ a:hover{text-decoration:underline}
       </div>
     </details>
 
-    <!-- 折叠面板 3 -->
     <details open>
       <summary>折腾状态</summary>
       <div class="details-content">
@@ -211,9 +214,9 @@ a:hover{text-decoration:underline}
     </details>
   </aside>
 
-  <!-- 右侧主内容区：文章折叠面板 -->
+  <!-- 右侧主内容区 -->
   <main>
-    <!-- 文章 1 -->
+    <!-- 这里默认我加了 open 保证展开，如果你的浏览器之前因为点击导致收起了，刷新后也会自动展开 -->
     <details open>
       <summary>📝 小白 0 基础搭建个人网站全过程</summary>
       <div class="details-content article-content">
@@ -269,7 +272,6 @@ a:hover{text-decoration:underline}
 </footer>
 
 <script>
-  // 暗黑模式切换功能
   function toggleTheme() {
     const body = document.body;
     if (body.getAttribute('data-theme') === 'dark') {
@@ -281,7 +283,6 @@ a:hover{text-decoration:underline}
     }
   }
 
-  // 记住用户的主题偏好
   const savedTheme = localStorage.getItem('theme');
   if (savedTheme === 'dark') {
     document.body.setAttribute('data-theme', 'dark');
