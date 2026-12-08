@@ -58,10 +58,9 @@ header p{color:#c6d1df; margin: 5px 0;}
 }
 .theme-btn:hover { background: rgba(255,255,255,0.2); }
 
-/* ====== 核心布局修复 ====== */
 .container {
   max-width: 1100px;
-  margin: 40px auto; /* 取消了负外边距，改为正常的居中 */
+  margin: 40px auto; 
   padding: 0 20px;
   display: flex;
   gap: 20px;
@@ -77,16 +76,15 @@ header p{color:#c6d1df; margin: 5px 0;}
   width: 280px; 
   flex-shrink: 0;
   position: sticky;
-  top: 20px; /* 滚动时悬浮距离顶部的距离 */
+  top: 20px; 
 }
 
 main { 
-  flex: 1; /* 占据剩余全部空间 */
-  min-width: 0; /* 防止内容撑破 */
+  flex: 1; 
+  min-width: 0; 
   width: 100%; 
 }
 
-/* ====== 折叠面板样式 ====== */
 details {
   background: var(--card-bg);
   border-radius: 12px;
@@ -94,7 +92,7 @@ details {
   margin-top: 0; 
   margin-bottom: 20px;
   overflow: hidden;
-  width: 100%; /* 强制宽度100% */
+  width: 100%;
 }
 
 summary {
@@ -133,7 +131,7 @@ details[open] summary {
 
 .details-content {
   padding: 20px;
-  word-wrap: break-word; /* 强制长单词换行，防止文字被切 */
+  word-wrap: break-word; 
 }
 .sidebar .details-content {
   font-size: 14px;
@@ -145,7 +143,6 @@ details[open] summary {
 .status{color:#168653;font-weight:bold; font-size: 14px;}
 [data-theme="dark"] .status { color: #4ade80; }
 
-/* ====== 右侧文章专属排版 ====== */
 .article-meta { font-size: 14px; color: #8993a3; margin-bottom: 20px; }
 .article-content h3 { color: var(--accent-color); margin-top: 30px; }
 .article-content p { margin-bottom: 15px; }
@@ -192,14 +189,15 @@ a:hover{text-decoration:underline}
 <div class="container">
   <!-- 左侧栏 -->
   <aside class="sidebar">
-    <details open>
+    <!-- 注意：这里的 open 已经被移除了 -->
+    <details>
       <summary>关于本站</summary>
       <div class="details-content">
         <p>这是一个个人静态网站，用于记录日常技术知识、网站搭建经验和网络服务测试。</p>
       </div>
     </details>
     
-    <details open>
+    <details>
       <summary>网站服务</summary>
       <div class="details-content">
         <p class="status">● 网站正常运行</p>
@@ -208,7 +206,7 @@ a:hover{text-decoration:underline}
       </div>
     </details>
 
-    <details open>
+    <details>
       <summary>折腾状态</summary>
       <div class="details-content">
         <p>最近在研究 AI 模型与 API 接口，踩了不少坑，都记录在右侧文章里了。</p>
@@ -218,7 +216,8 @@ a:hover{text-decoration:underline}
 
   <!-- 右侧主内容区 -->
   <main>
-    <details open>
+    <!-- 注意：这里的 open 也被移除了 -->
+    <details>
       <summary>📝 小白 0 基础搭建个人网站全过程</summary>
       <div class="details-content article-content">
         <div class="article-meta">
@@ -277,7 +276,7 @@ a:hover{text-decoration:underline}
     const body = document.body;
     if (body.getAttribute('data-theme') === 'dark') {
       body.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'dark' === body.getAttribute('data-theme') ? 'light' : 'dark');
+      localStorage.setItem('theme', 'light');
     } else {
       body.setAttribute('data-theme', 'dark');
       localStorage.setItem('theme', 'dark');
