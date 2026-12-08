@@ -58,14 +58,14 @@ header p{color:#c6d1df; margin: 5px 0;}
 }
 .theme-btn:hover { background: rgba(255,255,255,0.2); }
 
-/* ====== 核心布局：左右对齐 ====== */
+/* ====== 核心布局修复 ====== */
 .container {
-  max-width: 1100px; /* 稍微加宽一点，让右侧不那么挤 */
-  margin: -40px auto 40px;
+  max-width: 1100px;
+  margin: 40px auto; /* 取消了负外边距，改为正常的居中 */
   padding: 0 20px;
   display: flex;
   gap: 20px;
-  align-items: flex-start; /* 顶部对齐 */
+  align-items: flex-start; 
 }
 
 @media (max-width: 768px) {
@@ -74,30 +74,31 @@ header p{color:#c6d1df; margin: 5px 0;}
 }
 
 .sidebar {
-  width: 280px; /* 左侧固定宽度 */
+  width: 280px; 
   flex-shrink: 0;
   position: sticky;
-  top: 20px;
+  top: 20px; /* 滚动时悬浮距离顶部的距离 */
 }
 
 main { 
-  flex-grow: 1; 
-  min-width: 0; /* 防止内容撑破布局 */
+  flex: 1; /* 占据剩余全部空间 */
+  min-width: 0; /* 防止内容撑破 */
+  width: 100%; 
 }
 
-/* ====== 统一折叠面板样式 (修复不齐问题) ====== */
+/* ====== 折叠面板样式 ====== */
 details {
   background: var(--card-bg);
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
   margin-top: 0; 
-  margin-bottom: 20px; /* 下方留白 */
+  margin-bottom: 20px;
   overflow: hidden;
-  transition: all 0.3s;
+  width: 100%; /* 强制宽度100% */
 }
 
 summary {
-  padding: 20px; /* 统一内边距，保证左右标题对齐 */
+  padding: 20px; 
   font-size: 18px;
   font-weight: bold;
   cursor: pointer;
@@ -132,6 +133,7 @@ details[open] summary {
 
 .details-content {
   padding: 20px;
+  word-wrap: break-word; /* 强制长单词换行，防止文字被切 */
 }
 .sidebar .details-content {
   font-size: 14px;
@@ -216,7 +218,6 @@ a:hover{text-decoration:underline}
 
   <!-- 右侧主内容区 -->
   <main>
-    <!-- 这里默认我加了 open 保证展开，如果你的浏览器之前因为点击导致收起了，刷新后也会自动展开 -->
     <details open>
       <summary>📝 小白 0 基础搭建个人网站全过程</summary>
       <div class="details-content article-content">
@@ -276,7 +277,7 @@ a:hover{text-decoration:underline}
     const body = document.body;
     if (body.getAttribute('data-theme') === 'dark') {
       body.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
+      localStorage.setItem('theme', 'dark' === body.getAttribute('data-theme') ? 'light' : 'dark');
     } else {
       body.setAttribute('data-theme', 'dark');
       localStorage.setItem('theme', 'dark');
