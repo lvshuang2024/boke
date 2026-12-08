@@ -78,53 +78,35 @@ header p{color:#c6d1df; margin: 5px 0;}
   position: sticky;
   top: 20px;
 }
-.sidebar-card {
-  background: var(--card-bg);
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-  margin-bottom: 20px;
-}
-.sidebar h3 { margin-top: 0; font-size: 16px; border-bottom: 2px solid var(--accent-color); display: inline-block; padding-bottom: 5px;}
-.sidebar p { font-size: 14px; color: var(--text-color); margin: 10px 0; }
 
 main { flex-grow: 1; min-width: 0; }
-.card{
-  background:var(--card-bg);
-  padding:30px;
-  border-radius:14px;
-  margin-bottom:20px;
-  box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);
-}
-.status{color:#168653;font-weight:bold; font-size: 14px;}
-[data-theme="dark"] .status { color: #4ade80; }
 
-/* 折叠面板样式 */
+/* ====== 统一折叠面板样式 (侧边栏和主内容通用) ====== */
 details {
   background: var(--card-bg);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-  margin-bottom: 20px;
+  margin-bottom: 15px; /* 控制面板之间的间距 */
   overflow: hidden;
+  transition: all 0.3s;
 }
 summary {
-  padding: 20px 30px;
-  font-size: 22px;
+  padding: 20px;
+  font-size: 18px;
   font-weight: bold;
   cursor: pointer;
-  list-style: none; /* 隐藏默认的三角形 */
+  list-style: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
   user-select: none;
+  transition: background 0.2s;
 }
-summary::-webkit-details-marker { display: none; } /* 兼容 Safari */
-summary:hover {
-  background: var(--bg-color);
-}
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--bg-color); }
 summary::after {
   content: '▼';
-  font-size: 14px;
+  font-size: 12px;
   color: var(--accent-color);
   transition: transform 0.3s;
 }
@@ -133,12 +115,29 @@ details[open] summary::after {
 }
 details[open] summary {
   border-bottom: 1px solid var(--border-color);
+  border-radius: 12px 12px 0 0;
+  background: rgba(0,0,0,0.02);
 }
-.details-content {
-  padding: 30px;
+[data-theme="dark"] details[open] summary {
+  background: rgba(255,255,255,0.02);
 }
 
-/* 文章排版 */
+.details-content {
+  padding: 20px;
+}
+/* 侧边栏里的内容字体稍微小一点 */
+.sidebar .details-content {
+  font-size: 14px;
+}
+.sidebar .details-content p {
+  margin: 10px 0;
+}
+
+/* 状态绿点 */
+.status{color:#168653;font-weight:bold; font-size: 14px;}
+[data-theme="dark"] .status { color: #4ade80; }
+
+/* ====== 右侧文章专属排版 ====== */
 .article-meta { font-size: 14px; color: #8993a3; margin-bottom: 20px; }
 .article-content h3 { color: var(--accent-color); margin-top: 30px; }
 .article-content p { margin-bottom: 15px; }
@@ -183,29 +182,38 @@ a:hover{text-decoration:underline}
 </header>
 
 <div class="container">
-  <!-- 左侧栏：现在包含了关于本站和网站服务 -->
+  <!-- 左侧栏：使用 details 折叠面板 -->
   <aside class="sidebar">
-    <div class="sidebar-card">
-      <h3>关于本站</h3>
-      <p>这是一个个人静态网站，用于记录日常技术知识、网站搭建经验和网络服务测试。</p>
-    </div>
+    <!-- 折叠面板 1 -->
+    <details open>
+      <summary>关于本站</summary>
+      <div class="details-content">
+        <p>这是一个个人静态网站，用于记录日常技术知识、网站搭建经验和网络服务测试。</p>
+      </div>
+    </details>
     
-    <div class="sidebar-card">
-      <h3>网站服务</h3>
-      <p class="status">● 网站正常运行</p>
-      <p style="margin-top: 5px; margin-bottom: 5px;">托管：GitHub Pages</p>
-      <p>连接：HTTPS 加密访问</p>
-    </div>
+    <!-- 折叠面板 2 -->
+    <details open>
+      <summary>网站服务</summary>
+      <div class="details-content">
+        <p class="status">● 网站正常运行</p>
+        <p>托管：GitHub Pages</p>
+        <p>连接：HTTPS 加密访问</p>
+      </div>
+    </details>
 
-    <div class="sidebar-card">
-      <h3>折腾状态</h3>
-      <p>最近在研究 AI 模型与 API 接口，踩了不少坑，都记录在右侧文章里了。</p>
-    </div>
+    <!-- 折叠面板 3 -->
+    <details open>
+      <summary>折腾状态</summary>
+      <div class="details-content">
+        <p>最近在研究 AI 模型与 API 接口，踩了不少坑，都记录在右侧文章里了。</p>
+      </div>
+    </details>
   </aside>
 
-  <!-- 右侧主内容区：使用折叠面板 -->
+  <!-- 右侧主内容区：文章折叠面板 -->
   <main>
-    <!-- 折叠面板：文章 -->
+    <!-- 文章 1 -->
     <details open>
       <summary>📝 小白 0 基础搭建个人网站全过程</summary>
       <div class="details-content article-content">
@@ -250,16 +258,6 @@ a:hover{text-decoration:underline}
         <p>整个过程是不是非常简单？赶紧动手去试试吧！</p>
       </div>
     </details>
-
-    <!-- 你可以继续往下添加更多的 details 折叠面板，用来写新文章 -->
-    <!-- 
-    <details>
-      <summary>📝 我的第二篇文章（点击展开）</summary>
-      <div class="details-content article-content">
-        这里写第二篇文章的内容...
-      </div>
-    </details>
-    -->
 
   </main>
 </div>
